@@ -42,3 +42,21 @@ function isValidRow(data) {
         /^[0-9][a-zA-Z0-9]{5}$/.test(data.eircode)
     );
 }
+
+//Form Submission
+app.post('/submit', (req, res) => {
+    if (!isValidRow(req.body)) {
+        return res.status(400).send('Invalid input data');
+    }
+
+    const { first_name, last_name, email, phone, eircode } = req.body;
+    
+    db.query(
+        `INSERT INTO mysql_table
+        (first_name, last_name, email, phone, eircode)
+        VALUES (?, ?, ?, ?, ?)`,
+        [first_name, last_name, email, phone, eircode]
+    );
+
+    res.send('Record inserted successfully');
+});
