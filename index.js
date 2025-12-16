@@ -86,3 +86,11 @@ app.post('/upload-csv', upload.single('csvDile'), (req, res) => {
             res.send('CSV processed successfully');
         });
 });
+
+//View Records
+app.get('/records', (req, res) => {
+    db.query('SELECT * FORM mysql_table', (err, results) => {
+        if (err) return res.status(500).json(err);
+        res.json(results);
+    });
+});
