@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS mysql_table (
 function isValidRow(data) {
     return (
         /^[a-zA-Z0-9]{1,20}$/.test(data.first_name) &&
-        /^[a-zA-z0-9]{1,20}$/.test(data.last_name) &&
+        /^[a-zA-Z0-9]{1,20}$/.test(data.last_name) &&
         /^\S+@\S+\.\S+$/.test(data.email) &&
         /^[0-9]{10}$/.test(data.phone) &&
         /^[0-9][a-zA-Z0-9]{5}$/.test(data.eircode)
@@ -64,7 +64,7 @@ app.post('/submit', (req, res) => {
 //CSV upload
 const upload = multer({ dest: 'uploads/csv_files/'});
 
-app.post('/upload-csv', upload.single('csvDile'), (req, res) => {
+app.post('/upload-csv', upload.single('csvFile'), (req, res) => {
     let rowNumber = 1;
 
     fs.createReadStream(req.file.path)
@@ -76,7 +76,7 @@ app.post('/upload-csv', upload.single('csvDile'), (req, res) => {
                     `INSERT INTO mysql_table
                     (first_name, last_name, email, phone, eircode)
                     VALUES (? ,? ,? ,? ,?)`,
-                    [row.first_name, row.last_name, row.email, row.phone, row,eircode]
+                    [row.first_name, row.last_name, row.email, row.phone, row.eircode]
                 );
             } else {
                 console.error(`Invalid row at line ${rowNumber}`);
