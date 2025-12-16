@@ -19,3 +19,16 @@ app.use(express.static('public'));
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+
+//Database Table
+db.query(`
+CREATE TABLE IF NOT EXISTS mysql_table (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(20),
+    last_name VARCHAR(20),
+    email VARCHAR(100),
+    phone VARCHAR(10),
+    eircode VARCHAR(6)
+)
+`);
+
