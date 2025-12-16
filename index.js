@@ -14,3 +14,8 @@ app.use(express.urlencoded({ extended: true}));
 app.use(express.json());
 app.use(helmet());
 app.use(express.static('public'));
+
+//Server check
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
