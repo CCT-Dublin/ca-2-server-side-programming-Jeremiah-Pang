@@ -7,4 +7,13 @@ const db = mysql.createConnection({
     database:'CA2_db'
 });
 
+db.connect(err => {
+    if (err) {
+        console.error('Database connection is failed:', err.message);
+        return;
+    }
+    console.log('MySQL connected successfully');
 
+});
+
+module.exports = db;
