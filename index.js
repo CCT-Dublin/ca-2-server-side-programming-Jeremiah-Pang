@@ -32,3 +32,13 @@ CREATE TABLE IF NOT EXISTS mysql_table (
 )
 `);
 
+//Validation
+function isValidRow(data) {
+    return (
+        /^[a-zA-Z0-9]{1,20}$/.test(data.first_name) &&
+        /^[a-zA-z0-9]{1,20}$/.test(data.last_name) &&
+        /^\S+@\S+\.\S+$/.test(data.email) &&
+        /^[0-9]{10}$/.test(data.phone) &&
+        /^[0-9][a-zA-Z0-9]{5}$/.test(data.eircode)
+    );
+}
