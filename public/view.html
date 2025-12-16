@@ -1,0 +1,27 @@
+<h2>Database Records</h2>
+<table border="1" id="table"></table>
+
+<script>
+fetch('/records')
+    .then(res => res.json())
+    .then(data => {
+      const table = document.getElementById('table');
+      table.innerHTML = `
+        <tr>
+            <th>ID</th><th>First</th><th>Last</th>
+            <th>Email</th><th>Phone</th><th>Eircode</th>
+        <</tr>
+        `;
+        data.forEach(r => {
+            table.innerHTML += `
+             <tr>
+                <td>${r.id}</td>
+                <td>${r.first_name}</td>
+                <td>${r.last_name}</td>
+                <td>${r.email}</td>
+                <td>${r.phone}</td>
+                <td>${r.eircode}</td>
+            </tr>`;
+        });
+    });
+</script>
