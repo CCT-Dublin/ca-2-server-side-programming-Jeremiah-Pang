@@ -60,3 +60,29 @@ app.post('/submit', (req, res) => {
 
     res.send('Record inserted successfully');
 });
+
+//CSV upload
+const upload = multer({ dest: 'uploads/csv_files/'});
+
+app.post('/upload-csv', upload.single('csvDile'), (req, res) => {
+    let rowNumber = 1;
+
+    fs.createReadStream(req.file.path)
+        .pipe(csv())
+        .on('data', row => {
+            rowNumber++;
+            if(isValidRow(row)) {
+                db.query(
+                    `INSERT INTO mysql_table
+                    (first_name, last_name, email, phone, eircode)
+                    VALUES (? ,? ,? ,? ,?)`,
+                    [row.first_name, row.last_name, row.email, row.phone, row,eircode]
+                );
+            } else {
+                console.error(`Invalid row at line ${rowNumber}`);
+            }
+        })
+        .on('end', () => {
+            res.send('CSV processed successfully');
+        });
+});
